@@ -1,18 +1,23 @@
 """Idese Revisao 2026 (DEE-RS, IdeseVis) e Cadastro Unico / Bolsa Familia (MDS, MI Social)."""
-import csv,datetime,io
+import csv,datetime,io,time
 from comum import MESES,grava
 from des_regiao import COD,COREDE,js
 def baixa_idese():
     """O IdeseVis so entrega a base completa pelo botao da pagina; um navegador automatico aperta o botao."""
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b=p.chromium.launch(); g=b.new_page(accept_downloads=True); g.goto("https://idesevis.dee.rs.gov.br",timeout=90000); g.wait_for_timeout(6000)
+        b=p.chromium.launch(); g=b.new_page(accept_downloads=True); g.goto("https://idesevis.dee.rs.gov.br",timeout=90000,wait_until="domcontentloaded"); g.wait_for_timeout(15000)
         g.get_by_text("Download dos Dados").first.click(); g.wait_for_timeout(8000)
         with g.expect_download(timeout=120000) as d: g.click("#downloadData")
         t=open(d.value.path(),encoding="latin1").read(); b.close()
     return t
 def idese():
-    R=list(csv.DictReader(io.StringIO(baixa_idese()))); K={"Idese":"total","Bloco_Educacao":"educacao","Bloco_Renda":"renda","Bloco_Saude":"saude"}
+    for k in range(3):       # o portal as vezes demora a responder
+        try: t=baixa_idese(); break
+        except Exception as e:
+            if k==2: raise
+            print("IdeseVis, nova tentativa:",repr(e)[:80]); time.sleep(60)
+    R=list(csv.DictReader(io.StringIO(t))); K={"Idese":"total","Bloco_Educacao":"educacao","Bloco_Renda":"renda","Bloco_Saude":"saude"}
     anos=sorted({r["Ano"] for r in R}); O={}; C={}; T={}
     for r in R:
         k=K.get(r["Cod_Variavel"])
