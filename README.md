@@ -1,1 +1,24 @@
-# desenvolvimento
+# Desenvolvimento do Pampa e da Fronteira
+
+Painel de indicadores econômicos e sociais de 42 municípios gaúchos, dos COREDEs Campanha, Fronteira Oeste e Sul, com recortes por COREDE e por associação de municípios.
+
+**https://profpalmeira-create.github.io/desenvolvimento/**
+
+| Fonte | Script | Ritmo da fonte |
+|---|---|---|
+| IBGE: PIB, população, Censo 2022, Cadastro Central de Empresas, PAM, PPM | `coleta/des_ibge.py` | anual |
+| Receita Federal, CNPJ | `coleta/des_cnpj.py` | mensal |
+| Ministério do Trabalho, Novo Caged | `coleta/des_caged.py` | mensal |
+| MDIC, Comex Stat por município | `coleta/des_comex.py` | mensal |
+| Banco Central, Estban | `coleta/des_credito.py` | mensal |
+| Tesouro Nacional, Siconfi | `coleta/des_fiscal.py` | anual |
+| Aneel, Siga | `coleta/des_energia.py` | mensal |
+| DEE-RS (Idese) e MDS (Cadastro Único) | `coleta/des_social.py` | anual e mensal |
+
+A coleta roda às terças e sextas. Para rodar na hora: aba **Actions**, "Atualizar dados e publicar o site", **Run workflow**. Se uma fonte falhar, o site mantém o último dado dela e a execução aparece com erro.
+
+Só totais são publicados. Os arquivos brutos ficam em `raw/`, fora do repositório. Os municípios e recortes estão em `coleta/des_regiao.py`.
+
+## Autoria
+
+Elaborado por Eduardo Mauch Palmeira, Economista, Corecon-RS nº 6518. Referência metodológica: Banco de Dados da Zona Sul, Itepa/UCPel. Trabalho independente, sem vínculo com a UCPel.

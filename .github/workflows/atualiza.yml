@@ -1,0 +1,90 @@
+name: Atualizar dados e publicar o site
+on:
+  schedule: [{cron: "43 9 * * 2,5"}]   # tercas e sextas, 6h43 em Brasilia
+  workflow_dispatch:
+  push: {branches: [main], paths: ["site/**", ".github/workflows/**"]}   # mudanca na pagina so republica, sem coletar
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: site, cancel-in-progress: false}
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment: {name: github-pages, url: "${{ steps.p.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - if: github.event_name != 'push'
+        run: pip install -r requirements.txt && playwright install --with-deps chromium && sudo apt-get install -yq p7zip-full unzip
+      - if: github.event_name != 'push'
+        uses: actions/cache/restore@v6   # meses do Caged ja contados
+        with: {path: raw/caged, key: "caged-${{ github.run_id }}", restore-keys: "caged-"}
+      # cada fonte falha sozinha: se uma cair, o site mantem o ultimo dado dela
+      - name: IBGE
+        id: ibge
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python coleta/des_ibge.py
+      - name: Comex Stat
+        id: comex
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python coleta/des_comex.py
+      - name: Banco Central
+        id: credito
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python coleta/des_credito.py
+      - name: Tesouro
+        id: fiscal
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 45
+        run: python coleta/des_fiscal.py
+      - name: Aneel
+        id: energia
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python coleta/des_energia.py
+      - name: Idese e Cadastro Unico
+        id: social
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python coleta/des_social.py
+      - name: Novo Caged
+        id: caged
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 120
+        run: python coleta/des_caged.py
+      - name: Receita Federal
+        id: cnpj
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 120
+        run: python coleta/des_cnpj.py
+      - if: github.event_name != 'push'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with: {path: raw/caged, key: "caged-${{ github.run_id }}"}
+      - name: Guardar dados novos
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data
+          git diff --cached --quiet || { git commit -m "Atualiza dados"; git pull --rebase origin main; git push; }
+      - uses: actions/upload-pages-artifact@v5
+        with: {path: site}
+      - {id: p, uses: actions/deploy-pages@v5}
+      - name: Avisar se alguma fonte falhou
+        if: >-
+          ${{ contains(toJSON(steps), '"outcome": "failure"') }}
+        run: |
+          echo "IBGE: ${{ steps.ibge.outcome }}, Comex Stat: ${{ steps.comex.outcome }}, Banco Central: ${{ steps.credito.outcome }}, Tesouro: ${{ steps.fiscal.outcome }}, Aneel: ${{ steps.energia.outcome }}, Idese e Cadastro Unico: ${{ steps.social.outcome }}, Novo Caged: ${{ steps.caged.outcome }}, Receita Federal: ${{ steps.cnpj.outcome }}"
+          exit 1
