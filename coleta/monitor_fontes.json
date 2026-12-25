@@ -1,0 +1,154 @@
+[
+  {
+    "id": "ibge",
+    "nome": "IBGE",
+    "indicadores": [
+      {
+        "id": "pib",
+        "nome": "PIB municipal",
+        "arquivo": "des_pib",
+        "campo": "anos",
+        "tipo": "max",
+        "limite_meses": 36
+      },
+      {
+        "id": "pop",
+        "nome": "População",
+        "arquivo": "des_pop",
+        "campo": "linhas.RS",
+        "tipo": "max_keys",
+        "limite_meses": 24
+      },
+      {
+        "id": "censo",
+        "nome": "Censo 2022",
+        "arquivo": "des_censo",
+        "campo": "",
+        "tipo": "fixed:2022",
+        "limite_meses": null
+      },
+      {
+        "id": "cempre",
+        "nome": "Cadastro Central de Empresas",
+        "arquivo": "des_cempre",
+        "campo": "anos",
+        "tipo": "max",
+        "limite_meses": 36
+      },
+      {
+        "id": "agro",
+        "nome": "Produção agropecuária",
+        "arquivo": "des_agro",
+        "campo": "anos",
+        "tipo": "max",
+        "limite_meses": 30
+      }
+    ]
+  },
+  {
+    "id": "comex",
+    "nome": "MDIC • Comex Stat",
+    "indicadores": [
+      {
+        "id": "comex",
+        "nome": "Comércio exterior",
+        "arquivo": "des_comex",
+        "campo": "ate",
+        "tipo": "value",
+        "limite_meses": 4
+      }
+    ]
+  },
+  {
+    "id": "credito",
+    "nome": "Banco Central • ESTBAN",
+    "indicadores": [
+      {
+        "id": "credito",
+        "nome": "Crédito",
+        "arquivo": "des_credito",
+        "campo": "ate",
+        "tipo": "value",
+        "limite_meses": 6
+      }
+    ]
+  },
+  {
+    "id": "fiscal",
+    "nome": "Tesouro • Siconfi",
+    "indicadores": [
+      {
+        "id": "fiscal",
+        "nome": "Finanças municipais",
+        "arquivo": "des_fiscal",
+        "campo": "ano",
+        "tipo": "value",
+        "limite_meses": 30
+      }
+    ]
+  },
+  {
+    "id": "energia",
+    "nome": "ANEEL • SIGA",
+    "indicadores": [
+      {
+        "id": "energia",
+        "nome": "Geração de energia",
+        "arquivo": "des_energia",
+        "campo": "data",
+        "tipo": "value",
+        "limite_meses": 4
+      }
+    ]
+  },
+  {
+    "id": "social",
+    "nome": "DEE-RS / MDS",
+    "indicadores": [
+      {
+        "id": "idese",
+        "nome": "Idese",
+        "arquivo": "des_idese",
+        "campo": "anos",
+        "tipo": "max",
+        "limite_meses": 36
+      },
+      {
+        "id": "cad",
+        "nome": "Cadastro Único",
+        "arquivo": "des_cad",
+        "campo": "ate",
+        "tipo": "value",
+        "limite_meses": 4
+      }
+    ]
+  },
+  {
+    "id": "caged",
+    "nome": "MTE • Novo Caged",
+    "indicadores": [
+      {
+        "id": "emprego",
+        "nome": "Emprego formal",
+        "arquivo": "des_emprego",
+        "campo": "ate",
+        "tipo": "value",
+        "limite_meses": 4
+      }
+    ]
+  },
+  {
+    "id": "cnpj",
+    "nome": "Receita Federal",
+    "indicadores": [
+      {
+        "id": "empresas",
+        "nome": "Empresas",
+        "arquivo": "des_empresas",
+        "campo": "base",
+        "tipo": "value",
+        "limite_meses": 4
+      }
+    ]
+  }
+]
