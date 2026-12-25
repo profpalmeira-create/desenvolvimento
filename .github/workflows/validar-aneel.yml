@@ -1,0 +1,43 @@
+name: Validar ANEEL sem publicar
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'coleta/des_energia.py'
+      - 'coleta/des_regiao.py'
+      - 'coleta/comum.py'
+      - 'tests/test_energia.py'
+      - '.github/workflows/validar-aneel.yml'
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  fonte-oficial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Coletar SIGA em copia temporaria
+        run: |
+          mkdir -p "$RUNNER_TEMP/siga/coleta" "$RUNNER_TEMP/siga/site/data"
+          cp coleta/{des_energia,des_regiao,comum}.py "$RUNNER_TEMP/siga/coleta/"
+          cp site/data/des_energia.json "$RUNNER_TEMP/siga/site/data/"
+          python "$RUNNER_TEMP/siga/coleta/des_energia.py"
+      - name: Verificar que o repositorio nao foi alterado
+        if: always()
+        run: git diff --exit-code -- site/data
