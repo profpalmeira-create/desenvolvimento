@@ -72,6 +72,13 @@ jobs:
         continue-on-error: true
         uses: actions/cache/save@v6
         with: {path: raw/caged, key: "caged-${{ github.run_id }}"}
+      - name: Registrar monitoramento das fontes
+        if: github.event_name != 'push' && !cancelled()
+        continue-on-error: true
+        env:
+          RESULTADOS: >-
+            {"ibge":"${{ steps.ibge.outcome }}","comex":"${{ steps.comex.outcome }}","credito":"${{ steps.credito.outcome }}","fiscal":"${{ steps.fiscal.outcome }}","energia":"${{ steps.energia.outcome }}","social":"${{ steps.social.outcome }}","caged":"${{ steps.caged.outcome }}","cnpj":"${{ steps.cnpj.outcome }}"}
+        run: python coleta/monitor_fontes.py
       - name: Guardar dados novos
         if: github.event_name != 'push'
         run: |
