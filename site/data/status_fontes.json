@@ -1,0 +1,202 @@
+{
+  "versao": 1,
+  "verificado_em": "2026-12-25T23:02:13.150076+00:00",
+  "execucao": "51860877485",
+  "nota": "Sucesso da rotina não confirma publicação nova na origem. Os limites são janelas operacionais para revisão, não calendários oficiais. Falhas podem coexistir com alterações parciais.",
+  "fontes": [
+    {
+      "id": "ibge",
+      "nome": "IBGE",
+      "resultado_coleta": "success",
+      "ultima_execucao_ok": "2026-12-25T23:02:13.150076+00:00",
+      "indicadores": [
+        {
+          "id": "pib",
+          "nome": "PIB municipal",
+          "arquivo": "des_pib.json",
+          "limite_meses": 36,
+          "referencia": "2023",
+          "hash": "30aea034563f622488ad7844875424f5fe7e743ee5837a875abd12aa901cc5e1",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "dentro_da_janela"
+        },
+        {
+          "id": "pop",
+          "nome": "População",
+          "arquivo": "des_pop.json",
+          "limite_meses": 24,
+          "referencia": "2026",
+          "hash": "772582d13e9920eb7864397d11568aecac83fca77e8f10c0fbbbdc935e176566",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "dentro_da_janela"
+        },
+        {
+          "id": "censo",
+          "nome": "Censo 2022",
+          "arquivo": "des_censo.json",
+          "limite_meses": null,
+          "referencia": "2022",
+          "hash": "9c79eb183fdd5c34fccbf10a5cc2eca1aef47e1a9be1aa8576d57ee3d7f3322d",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "sem_limite_definido"
+        },
+        {
+          "id": "cempre",
+          "nome": "Cadastro Central de Empresas",
+          "arquivo": "des_cempre.json",
+          "limite_meses": 36,
+          "referencia": "2024",
+          "hash": "1704a0b78ba45bff874a62ec6a62dadb0100f79b39d299c485cfaaf4dec79bc3",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "dentro_da_janela"
+        },
+        {
+          "id": "agro",
+          "nome": "Produção agropecuária",
+          "arquivo": "des_agro.json",
+          "limite_meses": 30,
+          "referencia": "2025",
+          "hash": "eab122d2f048360a198285004bd60346d601584d54f2a214a0bd300975374610",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "dentro_da_janela"
+        }
+      ]
+    },
+    {
+      "id": "comex",
+      "nome": "MDIC • Comex Stat",
+      "resultado_coleta": "success",
+      "ultima_execucao_ok": "2026-12-25T23:02:13.150076+00:00",
+      "indicadores": [
+        {
+          "id": "comex",
+          "nome": "Comércio exterior",
+          "arquivo": "des_comex.json",
+          "limite_meses": 4,
+          "referencia": "nov/2026",
+          "hash": "3e2e2458c4aaac8d3ab286f818a2df23ceedcd52bf807a53ccbc79b64a3b976a",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "dentro_da_janela"
+        }
+      ]
+    },
+    {
+      "id": "credito",
+      "nome": "Banco Central • ESTBAN",
+      "resultado_coleta": "success",
+      "ultima_execucao_ok": "2026-12-25T23:02:13.150076+00:00",
+      "indicadores": [
+        {
+          "id": "credito",
+          "nome": "Crédito",
+          "arquivo": "des_credito.json",
+          "limite_meses": 6,
+          "referencia": "set/2026",
+          "hash": "972bf18be8209ff7f0305f31b47f87dbd230f3d2d5dfe3b0f3f0f11c58f5b75f",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "dentro_da_janela"
+        }
+      ]
+    },
+    {
+      "id": "fiscal",
+      "nome": "Tesouro • Siconfi",
+      "resultado_coleta": "success",
+      "ultima_execucao_ok": "2026-12-25T23:02:13.150076+00:00",
+      "indicadores": [
+        {
+          "id": "fiscal",
+          "nome": "Finanças municipais",
+          "arquivo": "des_fiscal.json",
+          "limite_meses": 30,
+          "referencia": "2025",
+          "hash": "d3730610b1927c7e4361b583594f3c6390df2eccdedb0bc9f39431c42db77b46",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "dentro_da_janela"
+        }
+      ]
+    },
+    {
+      "id": "energia",
+      "nome": "ANEEL • SIGA",
+      "resultado_coleta": "success",
+      "ultima_execucao_ok": "2026-12-25T23:02:13.150076+00:00",
+      "indicadores": [
+        {
+          "id": "energia",
+          "nome": "Geração de energia",
+          "arquivo": "des_energia.json",
+          "limite_meses": 4,
+          "referencia": "01/12/2026",
+          "hash": "fa520f97533f46665b86dce7f0a619567c7dc09fa523b706ef15be3a3949910d",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "dentro_da_janela"
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "nome": "DEE-RS / MDS",
+      "resultado_coleta": "success",
+      "ultima_execucao_ok": "2026-12-25T23:02:13.150076+00:00",
+      "indicadores": [
+        {
+          "id": "idese",
+          "nome": "Idese",
+          "arquivo": "des_idese.json",
+          "limite_meses": 36,
+          "referencia": "2025",
+          "hash": "b3ddb07534ab477178848b215ebea6bf7b0843eed1fd48bb391cab5632e228e3",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "dentro_da_janela"
+        },
+        {
+          "id": "cad",
+          "nome": "Cadastro Único",
+          "arquivo": "des_cad.json",
+          "limite_meses": 4,
+          "referencia": "dez/2026",
+          "hash": "38940b3e01f1e9319202e20b868744d4fb36320333101ba0c805c90d8d0cd3a8",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "dentro_da_janela"
+        }
+      ]
+    },
+    {
+      "id": "caged",
+      "nome": "MTE • Novo Caged",
+      "resultado_coleta": "success",
+      "ultima_execucao_ok": "2026-12-25T23:02:13.150076+00:00",
+      "indicadores": [
+        {
+          "id": "emprego",
+          "nome": "Emprego formal",
+          "arquivo": "des_emprego.json",
+          "limite_meses": 4,
+          "referencia": "out/2026",
+          "hash": "6473fa268657e93699fb99b98d7a66141f4c2156d4c757231dbe913536f04357",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "dentro_da_janela"
+        }
+      ]
+    },
+    {
+      "id": "cnpj",
+      "nome": "Receita Federal",
+      "resultado_coleta": "success",
+      "ultima_execucao_ok": "2026-12-25T23:02:13.150076+00:00",
+      "indicadores": [
+        {
+          "id": "empresas",
+          "nome": "Empresas",
+          "arquivo": "des_empresas.json",
+          "limite_meses": 4,
+          "referencia": "2026-12",
+          "hash": "8318ca7f0fb7690a1afc066b227a2c9d2619ccfff17c22069a7797f6e1d9f899",
+          "alteracao": "primeira_verificacao",
+          "sinal_referencia": "dentro_da_janela"
+        }
+      ]
+    }
+  ]
+}
