@@ -22,3 +22,7 @@ Só totais são publicados. Os arquivos brutos ficam em `raw/`, fora do reposit�
 ## Autoria
 
 Elaborado por Eduardo Mauch Palmeira, Economista, Corecon-RS nº 6518. Referência metodológica: Banco de Dados da Zona Sul, Itepa/UCPel. Trabalho independente, sem vínculo com a UCPel.
+
+## Direitos e uso
+
+© 2026 Eduardo Mauch Palmeira. Todos os direitos reservados. O repositório é público para consulta, não é código aberto. É permitido citar, com indicação da autoria, do endereço do painel e da fonte oficial; reprodução, adaptação ou uso em produto ou serviço dependem de autorização prévia e por escrito. Condições completas em [LICENSE](LICENSE).
