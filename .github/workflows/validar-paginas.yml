@@ -1,0 +1,15 @@
+name: Validar paginas
+on:
+  push: {branches: [main], paths: ['site/**/*.html', 'site/*.html', 'tests/test_inovacao.py', '.github/workflows/validar-paginas.yml']}
+  pull_request: {branches: [main]}
+permissions: {contents: read}
+jobs:
+  paginas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: python -m unittest discover -s tests -p 'test_inovacao.py' -v
