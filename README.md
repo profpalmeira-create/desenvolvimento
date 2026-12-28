@@ -2,7 +2,7 @@
 
 Painel de indicadores econômicos e sociais de 42 municípios gaúchos, dos COREDEs Campanha, Fronteira Oeste e Sul, com recortes por COREDE e por associação de municípios.
 
-**https://profpalmeira-create.github.io/desenvolvimento/** e, para educação, **https://profpalmeira-create.github.io/desenvolvimento/educacao/**
+**https://profpalmeira-create.github.io/desenvolvimento/**. Páginas próprias: educação, **https://profpalmeira-create.github.io/desenvolvimento/educacao/**, e inovação regional (primeira edição, sem coleta automática), **https://profpalmeira-create.github.io/desenvolvimento/inovacao/**
 
 | Fonte | Script | Ritmo da fonte |
 |---|---|---|
