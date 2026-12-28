@@ -1,6 +1,6 @@
 name: Validar paginas e coletores
 on:
-  push: {branches: [main, reforco-validacao], paths: ['site/**', 'tests/**', 'coleta/**', 'requirements.txt', '.github/workflows/validar-paginas.yml']}
+  push: {branches: [main], paths: ['site/**', 'tests/**', 'coleta/**', 'requirements.txt', '.github/workflows/validar-paginas.yml']}
   pull_request: {branches: [main]}
 permissions: {contents: read}
 jobs:
