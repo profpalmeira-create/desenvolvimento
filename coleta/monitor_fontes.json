@@ -150,5 +150,35 @@
         "limite_meses": 4
       }
     ]
+  },
+  {
+    "id": "educacao",
+    "nome": "Inep",
+    "indicadores": [
+      {
+        "id": "basica",
+        "nome": "Educação básica",
+        "arquivo": "edu_basica",
+        "campo": "anos",
+        "tipo": "max",
+        "limite_meses": 30
+      },
+      {
+        "id": "ideb",
+        "nome": "Ideb",
+        "arquivo": "edu_ideb",
+        "campo": "anos",
+        "tipo": "max",
+        "limite_meses": 42
+      },
+      {
+        "id": "superior",
+        "nome": "Ensino superior",
+        "arquivo": "edu_superior",
+        "campo": "ano",
+        "tipo": "value",
+        "limite_meses": 30
+      }
+    ]
   }
 ]

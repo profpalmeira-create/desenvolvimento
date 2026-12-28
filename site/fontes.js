@@ -4,6 +4,7 @@ const alvo=document.getElementById('metodo'); if(!alvo) return;
 const base=document.body.dataset.base||'';
 const s=await fetch(base+'data/status_fontes.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 if(!s||!Array.isArray(s.fontes)) return;
+if(document.body.dataset.fonte&&!s.fontes.some(f=>f.id===document.body.dataset.fonte)) return;
 const M='jan fev mar abr mai jun jul ago set out nov dez'.split(' ');
 const dia=t=>t?new Date(t).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'}):'sem registro';
 const per=r=>{r=String(r);let m;
@@ -19,7 +20,8 @@ const cx=el('div',null,'c');cx.id='fontes';
 cx.append(el('h3','Situação das fontes'),el('p','Verificação de '+dia(s.verificado_em)+'. A data do dado é a do período a que ele se refere, não a da consulta. O prazo de revisão é um critério deste painel, não um calendário oficial dos órgãos.','sub'));
 const r=el('div',null,'t'),t=Object.assign(el('table',null,'esq'),{style:'min-width:720px'}),h=el('thead'),hr=el('tr'),b=el('tbody');
 ['Indicador','Fonte','Data do dado','Última coleta com êxito','Situação'].forEach(x=>{const e=el('th',x);e.scope='col';hr.append(e)});
-for(const f of s.fontes) for(const i of f.indicadores){const l=el('tr');
+const so=document.body.dataset.fonte;
+for(const f of s.fontes.filter(f=>!so||f.id===so)) for(const i of f.indicadores){const l=el('tr');
   [i.nome.replace(/ \(data d[ao] \w+\)$/,''),f.nome,i.referencia?per(i.referencia):'não informada',dia(f.ultima_execucao_ok),sit(f,i)].forEach(x=>l.append(el('td',x)));b.append(l)}
 h.append(hr);t.append(h,b);r.append(t);cx.append(r);(alvo.querySelector('.w')||alvo).append(cx);
 })();

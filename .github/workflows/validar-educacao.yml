@@ -1,0 +1,24 @@
+name: Validar Educacao sem publicar
+on:
+  push: {branches: [educacao]}
+  pull_request:
+    branches: [main]
+    paths: ['coleta/des_educacao.py', 'tests/test_educacao.py', '.github/workflows/validar-educacao.yml']
+permissions: {contents: read}
+jobs:
+  inep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt && python -m unittest discover -s tests -v
+      - name: Sem arquivo novo, nada muda
+        run: python coleta/des_educacao.py && git diff --exit-code -- site/data
+      - name: Coleta completa em copia temporaria, comparada com o repositorio
+        run: |
+          mkdir -p "$RUNNER_TEMP/e" && cp -r coleta "$RUNNER_TEMP/e/"
+          python "$RUNNER_TEMP/e/coleta/des_educacao.py"
+          for f in edu_basica edu_superior edu_ideb; do cmp "site/data/$f.json" "$RUNNER_TEMP/e/site/data/$f.json"; done

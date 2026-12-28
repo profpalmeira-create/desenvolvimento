@@ -2,7 +2,7 @@
 
 Painel de indicadores econômicos e sociais de 42 municípios gaúchos, dos COREDEs Campanha, Fronteira Oeste e Sul, com recortes por COREDE e por associação de municípios.
 
-**https://profpalmeira-create.github.io/desenvolvimento/**
+**https://profpalmeira-create.github.io/desenvolvimento/** e, para educação, **https://profpalmeira-create.github.io/desenvolvimento/educacao/**
 
 | Fonte | Script | Ritmo da fonte |
 |---|---|---|
@@ -13,6 +13,7 @@ Painel de indicadores econômicos e sociais de 42 municípios gaúchos, dos CORE
 | Banco Central, Estban | `coleta/des_credito.py` | mensal |
 | Tesouro Nacional, Siconfi | `coleta/des_fiscal.py` | anual |
 | Aneel, Siga | `coleta/des_energia.py` | mensal |
+| Inep: Censo Escolar, Censo da Educação Superior e Ideb | `coleta/des_educacao.py` | anual; Ideb a cada dois anos |
 | DEE-RS (Idese) e MDS (Cadastro Único) | `coleta/des_social.py` | anual e mensal |
 
 A coleta roda às terças e sextas. Para rodar na hora: aba **Actions**, "Atualizar dados e publicar o site", **Run workflow**. Se uma fonte falhar, o site mantém o último dado dela e a execução aparece com erro.

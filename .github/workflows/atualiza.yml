@@ -68,6 +68,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 120
         run: python coleta/des_cnpj.py
+      - name: Inep, educacao      # anual: so baixa quando sai arquivo novo
+        id: educacao
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 60
+        run: python coleta/des_educacao.py
       - if: github.event_name != 'push'
         continue-on-error: true
         uses: actions/cache/save@v6
@@ -77,7 +83,7 @@ jobs:
         continue-on-error: true
         env:
           RESULTADOS: >-
-            {"ibge":"${{ steps.ibge.outcome }}","comex":"${{ steps.comex.outcome }}","credito":"${{ steps.credito.outcome }}","fiscal":"${{ steps.fiscal.outcome }}","energia":"${{ steps.energia.outcome }}","social":"${{ steps.social.outcome }}","caged":"${{ steps.caged.outcome }}","cnpj":"${{ steps.cnpj.outcome }}"}
+            {"ibge":"${{ steps.ibge.outcome }}","comex":"${{ steps.comex.outcome }}","credito":"${{ steps.credito.outcome }}","fiscal":"${{ steps.fiscal.outcome }}","energia":"${{ steps.energia.outcome }}","social":"${{ steps.social.outcome }}","caged":"${{ steps.caged.outcome }}","cnpj":"${{ steps.cnpj.outcome }}","educacao":"${{ steps.educacao.outcome }}"}
         run: python coleta/monitor_fontes.py
       - name: Guardar dados novos
         if: github.event_name != 'push'
@@ -93,5 +99,5 @@ jobs:
         if: >-
           ${{ contains(toJSON(steps), '"outcome": "failure"') }}
         run: |
-          echo "IBGE: ${{ steps.ibge.outcome }}, Comex Stat: ${{ steps.comex.outcome }}, Banco Central: ${{ steps.credito.outcome }}, Tesouro: ${{ steps.fiscal.outcome }}, Aneel: ${{ steps.energia.outcome }}, Idese e Cadastro Unico: ${{ steps.social.outcome }}, Novo Caged: ${{ steps.caged.outcome }}, Receita Federal: ${{ steps.cnpj.outcome }}"
+          echo "IBGE: ${{ steps.ibge.outcome }}, Comex Stat: ${{ steps.comex.outcome }}, Banco Central: ${{ steps.credito.outcome }}, Tesouro: ${{ steps.fiscal.outcome }}, Aneel: ${{ steps.energia.outcome }}, Idese e Cadastro Unico: ${{ steps.social.outcome }}, Novo Caged: ${{ steps.caged.outcome }}, Receita Federal: ${{ steps.cnpj.outcome }}, Inep: ${{ steps.educacao.outcome }}"
           exit 1

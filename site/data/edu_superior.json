@@ -1,0 +1,239 @@
+{
+"ano": "2025",
+"arquivo": {
+"url": "https://download.inep.gov.br/microdados/microdados_censo_educacao_superior_2025.zip",
+"bytes": 272348881,
+"modificado": "Thu, 26 Nov 2026 12:43:31 GMT"
+},
+"linhas": {
+"RS": {
+"ead": 325848,
+"pub": 103211,
+"semi": 2854,
+"pres": 238209
+},
+"Alegrete": {
+"ead": 2557,
+"pub": 1453,
+"semi": 6,
+"pres": 1617
+},
+"c:Fronteira Oeste": {
+"ead": 15494,
+"pub": 7270,
+"semi": 165,
+"pres": 7272
+},
+"42": {
+"ead": 43264,
+"pub": 33433,
+"semi": 320,
+"pres": 41097
+},
+"Arroio Grande": {
+"ead": 268,
+"pub": 0,
+"semi": 1
+},
+"c:Sul": {
+"ead": 21805,
+"pub": 23852,
+"semi": 120,
+"pres": 29595
+},
+"Bagé": {
+"ead": 3880,
+"pub": 1332,
+"semi": 26,
+"pres": 3467
+},
+"c:Campanha": {
+"ead": 5965,
+"pub": 2311,
+"semi": 35,
+"pres": 4230
+},
+"Caçapava do Sul": {
+"ead": 1153,
+"pub": 328,
+"semi": 7,
+"pres": 232
+},
+"Canguçu": {
+"ead": 1152,
+"pub": 124,
+"semi": 0
+},
+"Capão do Leão": {
+"ead": 63,
+"pub": 2966,
+"pres": 2966
+},
+"Chuí": {
+"ead": 158,
+"pub": 0
+},
+"Dom Pedrito": {
+"ead": 745,
+"pub": 619,
+"semi": 2,
+"pres": 531
+},
+"Herval": {
+"ead": 20,
+"pub": 20
+},
+"Hulha Negra": {
+"ead": 32,
+"pub": 32
+},
+"Itacurubi": {
+"ead": 0,
+"pub": 0
+},
+"Itaqui": {
+"ead": 1048,
+"pub": 662,
+"semi": 14,
+"pres": 607
+},
+"Jaguarão": {
+"ead": 1307,
+"pub": 445,
+"semi": 8,
+"pres": 339
+},
+"Lavras do Sul": {
+"ead": 155,
+"pub": 0
+},
+"Pedro Osório": {
+"ead": 93,
+"pub": 0
+},
+"Pelotas": {
+"pres": 17831,
+"pub": 12742,
+"ead": 9926,
+"semi": 58
+},
+"Pinheiro Machado": {
+"ead": 131,
+"pub": 38
+},
+"Piratini": {
+"ead": 261,
+"pub": 27
+},
+"Quaraí": {
+"ead": 516,
+"pub": 135,
+"semi": 1
+},
+"Rio Grande": {
+"pres": 8125,
+"pub": 6892,
+"ead": 6561,
+"semi": 26
+},
+"Rosário do Sul": {
+"ead": 1096,
+"pub": 76,
+"semi": 8
+},
+"Santana da Boa Vista": {
+"ead": 89,
+"pub": 114,
+"semi": 25
+},
+"Sant'Ana do Livramento": {
+"ead": 2080,
+"pub": 1373,
+"pres": 1241,
+"semi": 19
+},
+"Santa Vitória do Palmar": {
+"ead": 783,
+"pub": 218,
+"pres": 175
+},
+"São Borja": {
+"ead": 1709,
+"pub": 1186,
+"semi": 15,
+"pres": 1151
+},
+"São Gabriel": {
+"ead": 2306,
+"pub": 435,
+"semi": 72,
+"pres": 455
+},
+"São José do Norte": {
+"ead": 187,
+"pub": 32
+},
+"São Lourenço do Sul": {
+"ead": 806,
+"pub": 234,
+"pres": 159,
+"semi": 2
+},
+"Uruguaiana": {
+"ead": 4182,
+"pub": 1950,
+"semi": 30,
+"pres": 2201
+}
+},
+"ies": [
+[
+"UFPEL",
+14910
+],
+[
+"UNOPAR",
+10980
+],
+[
+"UNIPAMPA",
+7735
+],
+[
+"FURG",
+7102
+],
+[
+"UNICESUMAR",
+6585
+],
+[
+"UNIASSELVI",
+6378
+],
+[
+"UNINTER",
+4877
+],
+[
+"UCPEL",
+3254
+],
+[
+"Centro Universitário Da Região Da Campanha",
+2714
+],
+[
+"Faculdade Anhanguera De Pelotas",
+2151
+],
+[
+"UNIFATECIE",
+2107
+],
+[
+"IFSUL",
+1866
+]
+]
+}
