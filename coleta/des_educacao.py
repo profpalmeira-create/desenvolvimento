@@ -11,6 +11,7 @@ COR={m:c for c,ms in COREDE.items() for m in ms}
 # tecnico: QT_MAT_PROF_TEC. QT_MAT_PROF nao serve para comparar, porque em 2025 passou a somar a qualificacao profissional do ensino medio
 ETAPA=dict(bas="QT_MAT_BAS",inf="QT_MAT_INF",fund="QT_MAT_FUND",med="QT_MAT_MED",tec="QT_MAT_PROF_TEC",eja="QT_MAT_EJA")
 INFRA=dict(biblio="IN_BIBLIOTECA_SALA_LEITURA",ciencias="IN_LABORATORIO_CIENCIAS",informatica="IN_LABORATORIO_INFORMATICA",quadra="IN_QUADRA_ESPORTES",banda="IN_BANDA_LARGA")
+DESDE=2015   # primeiro ano da serie; o dicionario do Inep define as etapas do mesmo modo em todos os anos desde entao
 csv.field_size_limit(10**8)
 def num(x):
     x=(x or "").strip()
@@ -74,9 +75,8 @@ def le_escolar(p,a):
         sep=any("tabela_matricula" in x.lower() for x in z.namelist())
         def soma(mun,dep,x):
             for r in regioes(mun):
-                for k,c in ETAPA.items(): M[r][k]+=num(x[c])
-                M[r]["bas_"+dep]+=num(x["QT_MAT_BAS"])
-                for k in("fund","med"): M[r][f"{k}_{dep}"]+=num(x[ETAPA[k]])
+                for k,c in ETAPA.items():
+                    q=num(x[c]); M[r][k]+=q; M[r][f"{k}_{dep}"]+=q
         for x in tabela(z,"tabela_escola" if sep else "ed_basica"):
             if x["CO_UF"]!="43": continue
             E[x["CO_ENTIDADE"]]={k:x[k] for k in("CO_MUNICIPIO","TP_DEPENDENCIA",*INFRA.values())}
@@ -97,25 +97,30 @@ def le_escolar(p,a):
 def confere_escolar(M):
     if set(M)!={"RS","42",*("c:"+c for c in COREDE),*TODOS}: raise RuntimeError("Censo Escolar: faltam municipios")
     for r,c in M.items():
-        for k in("bas","fund","med"):
+        for k in ETAPA:
             if sum(c.get(f"{k}_{d}",0) for d in(1,2,3,4))!=c[k]: raise RuntimeError(f"Censo Escolar: redes nao fecham com o total, {r}, {k}")
         if not c["bas"] or not c["esc"]: raise RuntimeError("Censo Escolar: municipio zerado, "+r)
     if not 1_500_000<M["RS"]["bas"]<3_000_000: raise RuntimeError("Censo Escolar: total do Estado implausivel")
 def escolar():
-    v=le("edu_basica") or dict(anos=[],arquivos={},linhas={}); ult=v["anos"][-1] if v["anos"] else str(datetime.date.today().year-1)
+    """confere o ano mais novo e o anterior, que o Inep ainda pode corrigir, e busca os anos que faltarem na serie"""
+    v=le("edu_basica") or dict(anos=[],arquivos={},linhas={}); ult=v["anos"][-1] if v["anos"] else datetime.date.today().year-2
     M=["dados_abertos/microdados_censo_escolar_{a}.zip","dados_abertos/microdados_censo_escolar_{a}_.zip"]
-    a,c=mais_novo("censo-escolar",r"https://download\.inep\.gov\.br/[^\"'<> ]*censo_escolar_(20\d\d)[^\"'<> ]*\.zip",M,ult if v["anos"] else int(ult)-1)
+    a,c=mais_novo("censo-escolar",r"https://download\.inep\.gov\.br/[^\"'<> ]*censo_escolar_(20\d\d)[^\"'<> ]*\.zip",M,ult)
     quer={a:c}
-    if str(int(a)-1) not in v["anos"]:
-        b=str(int(a)-1); q=next((x for x in(cabeca(D+m.format(a=b)) for m in M) if x),None)
+    for b in map(str,range(DESDE,int(a))):
+        if b in v["anos"] and int(b)<int(a)-1: continue
+        q=next((x for x in(cabeca(D+m.format(a=b)) for m in M) if x),None)
         if q: quer[b]=q
+        elif b not in v["anos"]: raise RuntimeError("Censo Escolar: falta o arquivo de "+b)
     novo=False
     for a,c in sorted(quer.items()):
         if v["arquivos"].get(a)==c: print("Censo Escolar",a,"sem mudanca"); continue
         p=baixa(c,f"escolar_{a}.zip"); r=le_escolar(p,a); os.remove(p); novo=True
         for k,x in r.items(): v["linhas"].setdefault(k,{})[a]=x
         v["arquivos"][a]=c; print("Censo Escolar",a,r["RS"]["bas"],r["42"]["bas"])
-    if novo: v["anos"]=sorted(v["arquivos"]); grava("edu_basica",v)
+    if novo:
+        v["anos"]=sorted(v["arquivos"]); v["arquivos"]={a:v["arquivos"][a] for a in v["anos"]}
+        v["linhas"]={k:{a:x[a] for a in v["anos"]} for k,x in sorted(v["linhas"].items())}; grava("edu_basica",v)
 def superior():
     v=le("edu_superior") or {}
     a,c=mais_novo("censo-da-educacao-superior",r"https://download\.inep\.gov\.br/[^\"'<> ]*superior_(20\d\d)[^\"'<> ]*\.zip",["microdados/microdados_censo_educacao_superior_{a}.zip","microdados/microdados_censo_da_educacao_superior_{a}.zip"],v.get("ano") or datetime.date.today().year-2)

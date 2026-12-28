@@ -22,3 +22,7 @@ details summary{cursor:pointer;color:var(--c1);padding:6px 0}
 #tb th{white-space:normal}
 #tb tr:last-child td,#tb tr.t4 td{font-weight:600}
 
+
+.res{font-size:17px;line-height:1.45;margin:4px 0 14px}
+#serie .sel{display:flex;flex-wrap:wrap;gap:8px 18px}
+@media(max-width:520px){#t-ser td,#t-ser th,#t-smun td,#t-smun th{font-size:12px;padding:7px 3px}#t-ser th,#t-smun th{white-space:normal}#t-ser th:nth-child(4),#t-ser td:nth-child(4){display:none}}

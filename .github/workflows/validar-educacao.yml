@@ -1,6 +1,6 @@
 name: Validar Educacao sem publicar
 on:
-  push: {branches: [educacao]}
+  push: {branches: [educacao, educacao-serie]}
   pull_request:
     branches: [main]
     paths: ['coleta/des_educacao.py', 'tests/test_educacao.py', '.github/workflows/validar-educacao.yml']
