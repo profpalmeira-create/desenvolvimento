@@ -1,7 +1,8 @@
 """Educacao (Inep): Censo Escolar, Censo da Educacao Superior e Ideb.
 As bases sao anuais ou bienais e grandes. A rotina so baixa um arquivo quando o Inep publica outro ano ou troca o arquivo
 (compara endereco, tamanho e data de modificacao guardados em edu_*.json). Arquivos brutos ficam em raw/ e sao apagados."""
-import collections,csv,datetime,io,json,os,re,subprocess,sys,time,urllib.error,urllib.request,zipfile
+import collections,csv,datetime,io,os,re,shutil,subprocess,sys,time,urllib.error,urllib.request,zipfile
+from concurrent.futures import ThreadPoolExecutor
 from comum import RAW,grava,le
 from des_regiao import COD,COREDE,TODOS
 D="https://download.inep.gov.br/"; P="https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/"
@@ -41,13 +42,23 @@ def mais_novo(pag,padrao,modelos,ultimo):
             c=cabeca(u)
             if c: return str(a),c
     raise RuntimeError("nenhum arquivo do Inep encontrado em "+pag)
-def baixa(c,nome):
-    os.makedirs(RAW,exist_ok=True); p=os.path.join(RAW,nome)
-    if os.path.exists(p) and os.path.getsize(p)>=c["bytes"]:
-        if os.path.getsize(p)==c["bytes"]: return p
-        os.remove(p)
-    subprocess.run(["curl","-sSfL","--retry","6","--retry-all-errors","--retry-delay","10","-C","-","-m","2400","-o",p,c["url"]],check=True)
-    if os.path.getsize(p)!=c["bytes"]: raise RuntimeError("arquivo incompleto: "+nome)
+def baixa(c,nome,partes=6):
+    """em partes simultaneas: numa conexao so o Inep entrega devagar e a rotina estouraria o tempo"""
+    os.makedirs(RAW,exist_ok=True); p=os.path.join(RAW,nome); T=c["bytes"]
+    if os.path.exists(p) and os.path.getsize(p)==T: return p
+    n=partes if T>20_000_000 else 1; t=T//n+1
+    def parte(i):
+        a,b=i*t,min((i+1)*t,T)-1; q=f"{p}.{i}"
+        for v in range(6):
+            r=subprocess.run(["curl","-sSfL","--connect-timeout","30","--speed-limit","20000","--speed-time","60","-m","900","-r",f"{a}-{b}","-o",q,c["url"]])
+            if r.returncode==0 and os.path.getsize(q)==b-a+1: return q
+            time.sleep(10*(v+1))
+        raise RuntimeError("arquivo incompleto: "+nome)
+    with ThreadPoolExecutor(n) as e: Q=list(e.map(parte,range(n)))
+    with open(p,"wb") as f:
+        for q in Q:
+            with open(q,"rb") as g: shutil.copyfileobj(g,f)
+            os.remove(q)
     return p
 def tabela(z,trecho):
     n=[x for x in z.namelist() if trecho in os.path.basename(x).lower() and x.lower().endswith(".csv")]

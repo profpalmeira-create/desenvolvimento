@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths: ['coleta/des_educacao.py', 'tests/test_educacao.py', '.github/workflows/validar-educacao.yml']
 permissions: {contents: read}
+concurrency: {group: educacao, cancel-in-progress: true}
 jobs:
   inep:
     runs-on: ubuntu-latest
