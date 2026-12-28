@@ -1,15 +1,18 @@
-name: Validar paginas
+name: Validar paginas e coletores
 on:
-  push: {branches: [main], paths: ['site/**/*.html', 'site/*.html', 'tests/test_inovacao.py', '.github/workflows/validar-paginas.yml']}
+  push: {branches: [main, reforco-validacao], paths: ['site/**', 'tests/**', 'coleta/**', 'requirements.txt', '.github/workflows/validar-paginas.yml']}
   pull_request: {branches: [main]}
 permissions: {contents: read}
 jobs:
   paginas:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
       - uses: actions/setup-python@v7
         with: {python-version: '3.12'}
-      - run: python -m unittest discover -s tests -p 'test_inovacao.py' -v
+      - run: pip install -r requirements.txt axe-playwright-python==0.1.10 && playwright install --with-deps chromium
+      - run: python -m unittest discover -s tests
+      - name: Computador, tablet e celular, com acessibilidade (WCAG 2.1 A e AA)
+        run: python tests/navegador.py --acessibilidade

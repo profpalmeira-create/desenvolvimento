@@ -27,3 +27,12 @@ Elaborado por Eduardo Mauch Palmeira, Economista, Corecon-RS nº 6518. Referênc
 ## Direitos e uso
 
 © 2026 Eduardo Mauch Palmeira. Todos os direitos reservados. O repositório é público para consulta, não é código aberto. É permitido citar, com indicação da autoria, do endereço do painel e da fonte oficial; reprodução, adaptação ou uso em produto ou serviço dependem de autorização prévia e por escrito. Condições completas em [LICENSE](LICENSE).
+
+## Validação antes de publicar
+
+1. Cada coletor recusa o que não reconhece (`coleta/des_*.py`).
+2. `coleta/valida_dados.py` compara cada arquivo novo com a última versão validada: municípios e anos em falta, data que volta no tempo, valor negativo, unidade trocada, salto implausível. Arquivo recusado volta à versão anterior e a fonte aparece como falha em "Situação das fontes".
+3. Os testes (`tests/`) e a abertura das páginas em navegador (`tests/navegador.py`) rodam antes de toda publicação. Se falharem com dado novo, sai a última versão validada; se falharem com mudança na página, nada é publicado.
+4. Mudança grande e verdadeira: conferir na fonte e rodar a rotina à mão (Actions, "Atualizar dados e publicar o site", Run workflow), com o nome do arquivo no campo "aceitar".
+
+`site/portal/` é o conteúdo do bloco da página "Pampa em Números" no Wix.

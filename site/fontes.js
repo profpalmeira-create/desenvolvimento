@@ -1,4 +1,7 @@
 /* Situacao das fontes: le data/status_fontes.json, gravado a cada coleta. Sem o arquivo, o bloco nao aparece. */
+// tabelas que rolam para o lado tambem precisam rolar pelo teclado e ter nome para o leitor de tela
+const rolavel=()=>document.querySelectorAll('.t').forEach(t=>{if(t.tabIndex===0)return;const h=(t.closest('.c')||t).querySelector('h3')||t.closest('section')?.querySelector('h2');t.tabIndex=0;t.setAttribute('role','region');t.setAttribute('aria-label','Tabela: '+(h?h.textContent.trim():'dados'))});
+rolavel();
 (async()=>{
 const alvo=document.getElementById('metodo'); if(!alvo) return;
 const base=document.body.dataset.base||'';
@@ -13,7 +16,7 @@ const per=r=>{r=String(r);let m;
   return r};
 const sit=(f,i)=>{
   if(i.alteracao==='arquivo_invalido_ou_ausente') return 'Dado indisponível';
-  if(f.resultado_coleta!=='success') return 'Fonte sem resposta na última coleta; mantido o último dado';
+  if(f.resultado_coleta!=='success') return 'Sem dado novo válido na última coleta; mantida a última versão validada';
   return {dentro_da_janela:'Dentro do prazo de revisão',revisar_defasagem:'Acima do prazo de revisão',revisar_referencia:'Data em revisão',referencia_nao_interpretada:'Data em revisão',sem_dados:'Dado indisponível',fonte_sem_data_de_referencia:'Fonte não informa a data do dado',sem_limite_definido:'Sem prazo de revisão'}[i.sinal_referencia]||'Em revisão'};
 const el=(n,t,c)=>{const e=document.createElement(n);if(t!=null)e.textContent=t;if(c)e.className=c;return e};
 const cx=el('div',null,'c');cx.id='fontes';
@@ -23,5 +26,5 @@ const r=el('div',null,'t'),t=Object.assign(el('table',null,'esq'),{style:'min-wi
 const so=document.body.dataset.fonte;
 for(const f of s.fontes.filter(f=>!so||f.id===so)) for(const i of f.indicadores){const l=el('tr');
   [i.nome.replace(/ \(data d[ao] \w+\)$/,''),f.nome,i.referencia?per(i.referencia):'não informada',dia(f.ultima_execucao_ok),sit(f,i)].forEach(x=>l.append(el('td',x)));b.append(l)}
-h.append(hr);t.append(h,b);r.append(t);cx.append(r);(alvo.querySelector('.w')||alvo).append(cx);
+h.append(hr);t.append(h,b);r.append(t);cx.append(r);(alvo.querySelector('.w')||alvo).append(cx);rolavel();
 })();
