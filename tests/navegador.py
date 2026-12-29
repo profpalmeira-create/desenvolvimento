@@ -2,7 +2,7 @@
 import functools,http.server,pathlib,re,sys,threading
 from playwright.sync_api import sync_playwright
 S=pathlib.Path(__file__).resolve().parents[1]/"site"; AX="--acessibilidade" in sys.argv
-PAG={"":("#lista li,.leit li",),"educacao/":("#lista li","#t-ser tbody tr","#g-ind svg","#tb tbody tr"),"inovacao/":("tbody tr",),"portal/":(".cartao",)}
+PAG={"":("#lista li,.leit li",),"educacao/":("#lista li","#t-ser tbody tr","#g-ind svg","#tb tbody tr"),"inovacao/":("tbody tr",),"representatividade/":(".leit li",".mapa path","[data-draw=tmun] tbody tr","[data-draw=s3] svg","[data-draw=ficha] .ms-prop"),"portal/":(".cartao",)}
 TELA=[(1280,900,"light"),(390,844,"light")]+([(320,640,"light"),(768,1024,"light"),(844,390,"light"),(390,844,"dark")] if AX else [])
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass

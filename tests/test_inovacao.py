@@ -4,7 +4,7 @@ def cartao(titulo):
     return re.search(r"<strong>([^<]+)</strong><h3>"+re.escape(titulo)+"</h3>",T).group(1)
 class Inovacao(unittest.TestCase):
     def test_autoria_e_direitos_em_todas_as_paginas(self):
-        for p in("index.html","educacao/index.html","inovacao/index.html"):
+        for p in("index.html","educacao/index.html","inovacao/index.html","representatividade/index.html"):
             h=(S/p).read_text(encoding="utf-8")
             for x in("Corecon-RS nº 6518","Todos os direitos reservados","blob/main/LICENSE"): self.assertIn(x,h,p)
     def test_pagina_principal_leva_ao_painel(self): self.assertIn('href="inovacao/"',(S/"index.html").read_text(encoding="utf-8"))
