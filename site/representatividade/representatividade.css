@@ -1,0 +1,19 @@
+/* usa as cores de ../estilo.css, claro e escuro */
+.ms-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--linha);border-radius:8px;overflow:hidden;background:var(--papel)}.ms-seg button{border:0;background:transparent;color:var(--tinta);font:inherit;font-size:15px;padding:8px 12px;cursor:pointer}.ms-seg button[aria-pressed=true]{background:#1f3d4f;color:#fff}.ms-seg button:focus-visible,.ord:focus-visible,input:focus-visible{outline:2px solid var(--c1);outline-offset:-2px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:22px 0 0}.filtros .sel{margin:0;max-width:100%}.filtros+section{padding-top:22px}
+input[type=search]{font:inherit;font-size:15px;padding:6px 10px;border:1px solid var(--linha);border-radius:6px;background:var(--papel);color:var(--tinta);width:190px;max-width:100%;margin-left:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px}
+.ms-row{padding:7px 0;border-top:1px solid var(--linha);position:relative}.ms-row:first-child{border-top:0}.ms-rt{display:flex;justify-content:space-between;gap:10px;line-height:1.35}.ms-rt em,.ms-prop em{font-style:normal;color:var(--suave);font-size:13px}.ms-rn{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.ms-bar{height:8px;margin-top:5px;background:var(--esc0);border-radius:4px;overflow:hidden}.ms-bar i{display:block;height:100%;border-radius:4px}
+.ms-prop{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:4px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--linha)}.ms-prop:first-child{border-top:0}
+.ms-tr{position:relative;height:16px;background:var(--esc0);border-radius:4px}.ms-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.ms-tr u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--tinta)}
+.ms-pn{font-size:13px;color:var(--suave);margin:5px 0 0;font-variant-numeric:tabular-nums}
+.alto{max-height:560px;overflow:auto}.alto thead th{position:sticky;top:0;background:var(--papel);z-index:1}
+.ms-lin{min-height:220px}.ms-lin text.v{fill:var(--tinta);font-weight:600}
+.mapa{min-height:320px}.mapa svg{max-height:600px}.mapa path{stroke:var(--papel);stroke-width:.8;cursor:pointer}.mapa path.on{stroke:var(--tinta);stroke-width:3}.mapa path.lim{fill:none;stroke:var(--tinta);stroke-width:2;opacity:.7;pointer-events:none}.ch.mapa text{font-size:26px;font-weight:600;text-anchor:middle;pointer-events:none;fill:var(--tinta);stroke:var(--papel);stroke-width:5;paint-order:stroke}
+.tb2 th:nth-child(2),.tb2 td:nth-child(2),.tb2 th:nth-child(3),.tb2 td:nth-child(3){text-align:left}.tb2 .r{text-align:right!important;white-space:nowrap}.h{text-align:center!important;white-space:nowrap}
+.ord{font:inherit;color:inherit;background:none;border:0;padding:4px 0;min-height:26px;cursor:pointer;text-align:inherit}[aria-sort=ascending] .ord::after{content:" ▲"}[aria-sort=descending] .ord::after{content:" ▼"}
+.fon{color:var(--suave);font-size:13px;margin:12px 0 0;max-width:100ch}
+[hidden]{display:none!important}
+@media(max-width:640px){.ms-prop{grid-template-columns:1fr}.ch.mapa text{font-size:40px;stroke-width:8}.ms-seg button{padding:8px 10px}}
+.ctl .sel{max-width:100%;min-width:0}.ctl select{max-width:calc(100% - 6px)}
