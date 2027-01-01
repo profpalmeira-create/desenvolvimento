@@ -1,14 +1,14 @@
 {
   "versao": 1,
-  "verificado_em": "2026-12-29T10:34:34.576247+00:00",
-  "execucao": "52501646633",
+  "verificado_em": "2027-01-01T10:43:27.928848+00:00",
+  "execucao": "53126014788",
   "nota": "Sucesso da rotina não confirma publicação nova na origem. Os limites são janelas operacionais para revisão, não calendários oficiais. Falhas podem coexistir com alterações parciais.",
   "fontes": [
     {
       "id": "ibge",
       "nome": "IBGE",
       "resultado_coleta": "success",
-      "ultima_execucao_ok": "2026-12-29T10:34:34.576247+00:00",
+      "ultima_execucao_ok": "2027-01-01T10:43:27.928848+00:00",
       "indicadores": [
         {
           "id": "pib",
@@ -18,7 +18,7 @@
           "referencia": "2023",
           "hash": "30aea034563f622488ad7844875424f5fe7e743ee5837a875abd12aa901cc5e1",
           "alteracao": "sem_alteracao",
-          "sinal_referencia": "dentro_da_janela"
+          "sinal_referencia": "revisar_defasagem"
         },
         {
           "id": "pop",
@@ -66,7 +66,7 @@
       "id": "comex",
       "nome": "MDIC • Comex Stat",
       "resultado_coleta": "success",
-      "ultima_execucao_ok": "2026-12-29T10:34:34.576247+00:00",
+      "ultima_execucao_ok": "2027-01-01T10:43:27.928848+00:00",
       "indicadores": [
         {
           "id": "comex",
@@ -84,7 +84,7 @@
       "id": "credito",
       "nome": "Banco Central • ESTBAN",
       "resultado_coleta": "success",
-      "ultima_execucao_ok": "2026-12-29T10:34:34.576247+00:00",
+      "ultima_execucao_ok": "2027-01-01T10:43:27.928848+00:00",
       "indicadores": [
         {
           "id": "credito",
@@ -102,7 +102,7 @@
       "id": "fiscal",
       "nome": "Tesouro • Siconfi",
       "resultado_coleta": "success",
-      "ultima_execucao_ok": "2026-12-29T10:34:34.576247+00:00",
+      "ultima_execucao_ok": "2027-01-01T10:43:27.928848+00:00",
       "indicadores": [
         {
           "id": "fiscal",
@@ -110,8 +110,8 @@
           "arquivo": "des_fiscal.json",
           "limite_meses": 30,
           "referencia": "2025",
-          "hash": "d3730610b1927c7e4361b583594f3c6390df2eccdedb0bc9f39431c42db77b46",
-          "alteracao": "sem_alteracao",
+          "hash": "37b845b27bc3b11b6fe934021fcbb41b5ee6f2c28dd3cac882f91a99b441b1a5",
+          "alteracao": "alterado",
           "sinal_referencia": "dentro_da_janela"
         }
       ]
@@ -119,7 +119,7 @@
     {
       "id": "energia",
       "nome": "ANEEL • SIGA",
-      "resultado_coleta": "success",
+      "resultado_coleta": "failure",
       "ultima_execucao_ok": "2026-12-29T10:34:34.576247+00:00",
       "indicadores": [
         {
@@ -138,7 +138,7 @@
       "id": "social",
       "nome": "DEE-RS / MDS",
       "resultado_coleta": "success",
-      "ultima_execucao_ok": "2026-12-29T10:34:34.576247+00:00",
+      "ultima_execucao_ok": "2027-01-01T10:43:27.928848+00:00",
       "indicadores": [
         {
           "id": "idese",
@@ -166,16 +166,16 @@
       "id": "caged",
       "nome": "MTE • Novo Caged",
       "resultado_coleta": "success",
-      "ultima_execucao_ok": "2026-12-29T10:34:34.576247+00:00",
+      "ultima_execucao_ok": "2027-01-01T10:43:27.928848+00:00",
       "indicadores": [
         {
           "id": "emprego",
           "nome": "Emprego formal",
           "arquivo": "des_emprego.json",
           "limite_meses": 4,
-          "referencia": "out/2026",
-          "hash": "6473fa268657e93699fb99b98d7a66141f4c2156d4c757231dbe913536f04357",
-          "alteracao": "sem_alteracao",
+          "referencia": "nov/2026",
+          "hash": "951a51831542dfdabc79da4367c1874d5a77464e8e5cff4635ecc923c93d24f4",
+          "alteracao": "alterado",
           "sinal_referencia": "dentro_da_janela"
         }
       ]
@@ -184,7 +184,7 @@
       "id": "cnpj",
       "nome": "Receita Federal",
       "resultado_coleta": "success",
-      "ultima_execucao_ok": "2026-12-29T10:34:34.576247+00:00",
+      "ultima_execucao_ok": "2027-01-01T10:43:27.928848+00:00",
       "indicadores": [
         {
           "id": "empresas",
@@ -202,7 +202,7 @@
       "id": "educacao",
       "nome": "Inep",
       "resultado_coleta": "success",
-      "ultima_execucao_ok": "2026-12-29T10:34:34.576247+00:00",
+      "ultima_execucao_ok": "2027-01-01T10:43:27.928848+00:00",
       "indicadores": [
         {
           "id": "basica",
@@ -211,7 +211,7 @@
           "limite_meses": 30,
           "referencia": "2025",
           "hash": "a459b3af30d368453b61a1397c70eb7ffe19ef2009d86bece67e3a5260f48c0e",
-          "alteracao": "primeira_verificacao",
+          "alteracao": "sem_alteracao",
           "sinal_referencia": "dentro_da_janela"
         },
         {
@@ -221,7 +221,7 @@
           "limite_meses": 42,
           "referencia": "2025",
           "hash": "066dd2a6e9fcaa562b7c31512099e6c9d9949030a63f83d9faa241aae9bd8f97",
-          "alteracao": "primeira_verificacao",
+          "alteracao": "sem_alteracao",
           "sinal_referencia": "dentro_da_janela"
         },
         {
@@ -231,7 +231,7 @@
           "limite_meses": 30,
           "referencia": "2025",
           "hash": "f458a5ace74eb95ff8cfdfe727ac35580a940e49c6e35aba6ce684f1f6222263",
-          "alteracao": "primeira_verificacao",
+          "alteracao": "sem_alteracao",
           "sinal_referencia": "dentro_da_janela"
         }
       ]
